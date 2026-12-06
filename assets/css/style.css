@@ -1,0 +1,503 @@
+/* =========================================================
+   assets/css/style.css
+   Gaya tampilan SILAKAN (Sistem Laporan Kerusakan Fasilitas)
+   Disusun berurutan: 1) variabel warna, 2) dasar, 3) navbar,
+   4) tombol, 5) kartu, 6) formulir, 7) tabel, 8) lencana,
+   9) halaman khusus, 10) footer, 11) tampilan seluler.
+   ========================================================= */
+
+/* ---------- 1. Variabel warna (panduan gaya) ---------- */
+:root {
+  --warna-primer: #1d4e89;   /* biru tua: navbar, judul, tombol utama */
+  --warna-aksen: #f59e0b;    /* jingga: tombol ajakan penting */
+  --warna-latar: #f4f6fa;    /* abu-abu sangat muda: latar halaman */
+  --warna-teks: #1f2937;     /* hampir hitam: teks utama */
+  --warna-redup: #6b7280;    /* abu-abu: teks keterangan */
+  --warna-garis: #e5e7eb;    /* abu-abu muda: garis tepi */
+  --warna-bahaya: #dc2626;   /* merah: pesan galat, tombol hapus */
+  --radius: 8px;             /* kelengkungan sudut */
+}
+
+/* ---------- 2. Dasar ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--warna-teks);
+  background-color: var(--warna-latar);
+}
+
+h1, h2, h3 {
+  color: var(--warna-primer);
+  line-height: 1.3;
+}
+
+a {
+  color: var(--warna-primer);
+}
+
+.wadah {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.konten {
+  padding: 32px 0 48px;
+  min-height: 70vh;
+}
+
+.teks-redup {
+  color: var(--warna-redup);
+}
+
+/* ---------- 3. Navbar ---------- */
+.navbar {
+  background-color: var(--warna-primer);
+  color: #fff;
+}
+
+.navbar .wadah {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.logo {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.menu {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 8px 14px;
+  color: #dbe7f5;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.menu a:hover,
+.menu a.aktif {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.tombol-menu {
+  display: none; /* hanya muncul di layar kecil */
+  padding: 6px 12px;
+  font-size: 22px;
+  color: #fff;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* ---------- 4. Tombol ---------- */
+.tombol {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background-color: var(--warna-primer);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.tombol:hover {
+  filter: brightness(1.15);
+}
+
+.tombol-aksen {
+  color: #1f2937;
+  background-color: var(--warna-aksen);
+}
+
+.tombol-garis {
+  color: var(--warna-primer);
+  background-color: #fff;
+  border: 2px solid var(--warna-primer);
+}
+
+.tombol-bahaya {
+  background-color: var(--warna-bahaya);
+}
+
+.tombol-kecil {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.tombol-penuh {
+  width: 100%;
+}
+
+/* Tombol nonaktif: abu-abu dan tidak bisa diklik */
+.tombol:disabled {
+  color: #fff;
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  filter: none;
+}
+
+/* ---------- 5. Kartu ---------- */
+.kartu {
+  padding: 24px;
+  background-color: #fff;
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.kartu-sempit {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.kartu-login {
+  max-width: 420px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* ---------- 6. Formulir ---------- */
+.grup-isian {
+  margin-bottom: 18px;
+}
+
+.grup-isian label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.grup-isian input,
+.grup-isian select,
+.grup-isian textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius);
+}
+
+.grup-isian input:focus,
+.grup-isian select:focus,
+.grup-isian textarea:focus {
+  outline: 2px solid var(--warna-primer);
+  border-color: var(--warna-primer);
+}
+
+/* Isian yang salah diberi garis merah */
+.grup-isian .salah {
+  border-color: var(--warna-bahaya);
+}
+
+.pesan-galat {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--warna-bahaya);
+}
+
+.persetujuan {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.wajib {
+  color: var(--warna-bahaya);
+}
+
+/* Kotak pemberitahuan */
+.notifikasi {
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: var(--radius);
+}
+
+.notifikasi-galat {
+  color: #991b1b;
+  background-color: #fee2e2;
+}
+
+.notifikasi-sukses {
+  color: #166534;
+  background-color: #dcfce7;
+}
+
+/* ---------- 7. Tabel ---------- */
+.bungkus-tabel {
+  overflow-x: auto; /* tabel bisa digeser ke samping di ponsel */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--warna-garis);
+  vertical-align: top;
+}
+
+.kode-sel {
+  white-space: nowrap; /* kode laporan tidak dipotong ke baris baru */
+}
+
+th {
+  color: #fff;
+  background-color: var(--warna-primer);
+}
+
+.tabel-ringkas th {
+  width: 35%;
+  color: var(--warna-teks);
+  background-color: var(--warna-latar);
+}
+
+/* ---------- 8. Lencana status ---------- */
+.lencana {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.status-baru {
+  color: #92400e;
+  background-color: #fef3c7;
+}
+
+.status-diproses {
+  color: #1e40af;
+  background-color: #dbeafe;
+}
+
+.status-selesai {
+  color: #166534;
+  background-color: #dcfce7;
+}
+
+/* ---------- 9. Halaman khusus ---------- */
+/* Beranda: bagian sambutan (hero) */
+.hero {
+  padding: 64px 0;
+  color: #fff;
+  background-color: var(--warna-primer);
+}
+
+.hero h1 {
+  margin-top: 0;
+  font-size: 38px;
+  color: #fff;
+}
+
+.hero p {
+  max-width: 600px;
+  font-size: 18px;
+}
+
+.hero .tombol {
+  margin: 8px 8px 0 0;
+}
+
+.nomor-langkah {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 40px;
+  color: #fff;
+  text-align: center;
+  background-color: var(--warna-aksen);
+  border-radius: 50%;
+}
+
+/* Bukti laporan: kode besar */
+.kode-laporan {
+  display: inline-block;
+  padding: 8px 20px;
+  margin: 8px 0 16px;
+  font-family: Consolas, monospace;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--warna-primer);
+  background-color: #eef3fa;
+  border: 2px dashed var(--warna-primer);
+  border-radius: var(--radius);
+}
+
+.baris-tombol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Cek status: isian dan tombol sebaris */
+.baris-cari {
+  display: flex;
+  gap: 10px;
+}
+
+.baris-cari input {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius);
+}
+
+.hasil-cek {
+  margin-top: 20px;
+}
+
+/* Dasbor: kartu angka ringkasan */
+.angka {
+  margin: 4px 0 0;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--warna-primer);
+}
+
+.judul-dasbor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.alat-dasbor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 24px 0 12px;
+}
+
+.alat-dasbor select,
+.alat-dasbor input {
+  padding: 8px 10px;
+  font-size: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius);
+}
+
+.aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aksi select {
+  padding: 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+/* ---------- 10. Footer ---------- */
+.footer {
+  padding: 20px 0;
+  font-size: 14px;
+  color: #dbe7f5;
+  text-align: center;
+  background-color: #163c69;
+}
+
+/* ---------- 11. Tampilan seluler (lebar layar <= 768px) ---------- */
+@media (max-width: 768px) {
+  .tombol-menu {
+    display: block;
+  }
+
+  .navbar .wadah {
+    flex-wrap: wrap;
+  }
+
+  /* Menu disembunyikan, baru tampil bila diberi kelas "terbuka" */
+  .menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding-bottom: 12px;
+  }
+
+  .menu.terbuka {
+    display: flex;
+  }
+
+  .kartu-login {
+  max-width: 420px;
+}
+
+.grid-3 {
+    grid-template-columns: 1fr; /* kartu disusun ke bawah */
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .hero {
+    padding: 40px 0;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .baris-cari {
+    flex-direction: column;
+  }
+}
+
+/* ---------- 12. Tambahan Tahap 3 ---------- */
+/* Pesan sukses/galat dari session yang muncul di bawah navbar */
+.notifikasi-atas {
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+/* Formulir di dalam sel tabel dasbor tampil sebaris */
+.aksi form {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+}
